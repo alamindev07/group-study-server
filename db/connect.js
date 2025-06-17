@@ -9,13 +9,12 @@ let db;
 async function connectDB() {
   try {
     await client.connect();
-    db = client.db("group-study-db"); // or your actual DB name
+    db = client.db("group-study-db");
 
-    // db = client.db(); // optionally pass a DB name: client.db("your-db-name")
     console.log("✅ MongoDB connected successfully");
   } catch (err) {
     console.error("❌ MongoDB connection failed:", err.message);
-    process.exit(1); // Crash if can't connect
+    process.exit(1); 
   }
 }
 
