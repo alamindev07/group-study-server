@@ -1,16 +1,27 @@
 // db/connect.js
 const { MongoClient } = require("mongodb");
-require("dotenv").config();
 
-const client = new MongoClient(process.env.MONGO_URI);
+const uri = process.env.MONGO_URI;
+const client = new MongoClient(uri);
 
-const connectDB = async () => {
+let db;
+
+async function connectDB() {
   try {
     await client.connect();
-    console.log("✅ MongoDB connected");
-  } catch (err) {
-    console.error("❌ MongoDB connection error:", err.message);
-  }
-};
+    db = client.db("group-study-db"); // or your actual DB name
 
-module.exports = { connectDB, client };
+    // db = client.db(); // optionally pass a DB name: client.db("your-db-name")
+    console.log("✅ MongoDB connected successfully");
+  } catch (err) {
+    console.error("❌ MongoDB connection failed:", err.message);
+    process.exit(1); // Crash if can't connect
+  }
+}
+
+function getDB() {
+  if (!db) throw new Error("DB not initialized. Call connectDB first.");
+  return db;
+}
+
+module.exports = { connectDB, getDB };
