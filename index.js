@@ -17,6 +17,11 @@ app.use(cors());
 app.use(express.json());
 
 // 👇 THESE must be valid routers!
+
+
+// const assignmentRoutes = require("./routes/assignments");
+// app.use("/api", assignmentRoutes);
+
 app.use("/api/assignments", assignmentRoutes);
 // app.use("/api/submissions", submissionRoutes);
 // app.use("/api/auth", authRoutes);

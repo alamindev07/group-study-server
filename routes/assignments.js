@@ -19,6 +19,44 @@ router.post("/", createAssignment);
 
 
 
+
+// update functionality start 
+
+
+router.put("/:id", async (req, res) => {
+  const { id } = req.params;
+  const updatedData = req.body;
+
+  try {
+    const db = getDB(); 
+    const assignments = db.collection("assignments");
+
+    const existing = await assignments.findOne({ _id: new ObjectId(id) });
+
+    if (!existing) {
+      return res.status(404).json({ message: "Assignment not found" });
+    }
+
+    if (existing.creatorEmail !== updatedData.creatorEmail) {
+      return res.status(403).json({ message: "You are not the creator" });
+    }
+
+    const result = await assignments.updateOne(
+      { _id: new ObjectId(id) },
+      { $set: updatedData }
+    );
+
+    res.json({ message: "Assignment updated successfully", result });
+  } catch (error) {
+    console.error("Error updating assignment:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
+
+
+// delete functionality
 const { ObjectId } = require("mongodb");
 const { getDB } = require("../db/connect");
 
