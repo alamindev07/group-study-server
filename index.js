@@ -6,8 +6,7 @@ require("dotenv").config();
 const { connectDB } = require("./db/connect");
 
 const assignmentRoutes = require("./routes/assignments");
-// const submissionRoutes = require("./routes/submissions");
-// const authRoutes = require("./routes/auth");
+
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -19,12 +18,10 @@ app.use(express.json());
 // 👇 THESE must be valid routers!
 
 
-// const assignmentRoutes = require("./routes/assignments");
-// app.use("/api", assignmentRoutes);
+
 
 app.use("/api/assignments", assignmentRoutes);
-// app.use("/api/submissions", submissionRoutes);
-// app.use("/api/auth", authRoutes);
+
 
 const submissionRoutes = require("./routes/submissionRoutes");
 app.use("/api/submissions", submissionRoutes);

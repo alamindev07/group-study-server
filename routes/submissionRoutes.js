@@ -113,7 +113,7 @@ router.get("/", async (req, res) => {
 
 
 
-//  GET: All submissions (for admin)
+//  GET: All submissions
 router.get("/all", async (req, res) => {
   try {
     const db = getDB();
