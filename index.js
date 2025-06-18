@@ -26,6 +26,10 @@ app.use("/api/assignments", assignmentRoutes);
 // app.use("/api/submissions", submissionRoutes);
 // app.use("/api/auth", authRoutes);
 
+const submissionRoutes = require("./routes/submissionRoutes");
+app.use("/api/submissions", submissionRoutes);
+
+
 // Start server
 connectDB().then(() => {
   app.listen(port, () => {
