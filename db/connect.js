@@ -11,9 +11,9 @@ async function connectDB() {
     await client.connect();
     db = client.db("group-study-db");
 
-    console.log("✅ MongoDB connected successfully");
+    console.log(" MongoDB connected successfully");
   } catch (err) {
-    console.error("❌ MongoDB connection failed:", err.message);
+    console.error(" MongoDB connection failed:", err.message);
     process.exit(1); 
   }
 }
